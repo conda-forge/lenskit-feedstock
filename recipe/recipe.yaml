@@ -1,6 +1,6 @@
 context:
   name: lenskit
-  version: "2026.5.0"
+  version: "2026.6.0"
   python_min: '3.12'
 
 recipe:
@@ -9,7 +9,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 557e7b8822b214c7bda0e6179a4e1933a1dc83437f2f6632b6bf6ca410077745
+  sha256: bea757fddfe1aac1f8f56dc8e249176bb64143faa42a527444639d567b8aaed9
 
 build:
   number: 0
@@ -37,17 +37,18 @@ outputs:
       host:
         - python ${{ python_min }}.*
         - pip
-        - maturin >=1,<2
+        - maturin >=1.3.2,<2
       run:
         - python >=${{ python_min }}
-        - ${{ compiler("cxx") }}
         - typing-extensions ~=4.12
-        - pyarrow >=25
+        - ${{ compiler("cxx") }}
+        - pyarrow >=20
         - pandas >=2.0,<4
         - numpy >=2.0,<3
         - scipy >=1.13,<2
         - pytorch >=2.4,<3
         - threadpoolctl >=3.0
+        - backports.zstd >=1.0
         - structlog >=23.2
         - rich >=13.5
         - pyzmq >=26
