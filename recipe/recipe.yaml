@@ -41,6 +41,7 @@ outputs:
       run:
         - python >=${{ python_min }}
         - typing-extensions ~=4.12
+        - ${{ compiler("cxx") }}
         - pyarrow >=20
         - pandas >=2.0,<4
         - numpy >=2.0,<3
